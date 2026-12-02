@@ -3230,10 +3230,10 @@ loss_rpm = -F.logsigmoid(beta * (m_theta - m_ref)).mean()</pre>
       const params = new URLSearchParams(location.search);
       const showStats = params.get("stats") === "1";
       const ns = encodeURIComponent(BLOG_ANALYTICS.counterNamespace);
-      const apiBase = `https://api.counterapi.dev/v1/${ns}`;
-      const LIKED_KEY = "lmnf_post_liked_v1";
-      const LOCAL_COUNT_KEY = "lmnf_post_likes_cache_v1";
-      const VIEW_SESSION_KEY = "lmnf_view_counted_v1";
+      const apiBase = "https://abacus.jasoncameron.dev";
+      const LIKED_KEY = "lmnf_post_liked_v2";
+      const LOCAL_COUNT_KEY = "lmnf_post_likes_cache_v2";
+      const VIEW_SESSION_KEY = "lmnf_view_counted_v2";
 
       let liked = false;
       let count = 0;
@@ -3256,16 +3256,20 @@ loss_rpm = -F.logsigmoid(beta * (m_theta - m_ref)).mean()</pre>
         }
       }
 
-      async function fetchCounter(path) {
-        const res = await fetch(`${apiBase}/${path}`, { mode: "cors", cache: "no-store" });
+      async function fetchCounter(action, key) {
+        const res = await fetch(`${apiBase}/${action}/${ns}/${encodeURIComponent(key)}`, {
+          mode: "cors",
+          cache: "no-store"
+        });
+        if (res.status === 404) return 0;
         if (!res.ok) throw new Error("counter api error");
         const data = await res.json();
-        return typeof data.count === "number" ? data.count : 0;
+        return typeof data.value === "number" ? data.value : 0;
       }
 
       if (isHttp) {
-        fetchCounter("likes/").then(n => {
-          count = Math.max(n, liked ? 1 : 0);
+        fetchCounter("get", "likes").then(n => {
+          count = n;
           try { localStorage.setItem(LOCAL_COUNT_KEY, String(count)); } catch (_) {}
           renderLike();
         }).catch(() => renderLike());
@@ -3273,8 +3277,7 @@ loss_rpm = -F.logsigmoid(beta * (m_theta - m_ref)).mean()</pre>
         const alreadyViewed = (() => {
           try { return sessionStorage.getItem(VIEW_SESSION_KEY) === "1"; } catch (_) { return false; }
         })();
-        const viewEndpoint = alreadyViewed ? "views/" : "views/up";
-        fetchCounter(viewEndpoint).then(n => {
+        fetchCounter(alreadyViewed ? "get" : "hit", "views").then(n => {
           views = n;
           try { sessionStorage.setItem(VIEW_SESSION_KEY, "1"); } catch (_) {}
           renderLike();
@@ -3285,32 +3288,29 @@ loss_rpm = -F.logsigmoid(beta * (m_theta - m_ref)).mean()</pre>
       }
 
       btn.addEventListener("click", async () => {
-        if (busy) return;
+        if (busy || liked) return;
         busy = true;
-        const nextLiked = !liked;
-        liked = nextLiked;
-        count = Math.max(0, count + (nextLiked ? 1 : -1));
+        liked = true;
+        count += 1;
         try {
-          localStorage.setItem(LIKED_KEY, liked ? "1" : "0");
+          localStorage.setItem(LIKED_KEY, "1");
           localStorage.setItem(LOCAL_COUNT_KEY, String(count));
         } catch (_) {}
         renderLike();
 
-        if (nextLiked) {
-          const spark = document.createElement("span");
-          spark.className = "like-spark";
-          spark.textContent = "+1";
-          btn.appendChild(spark);
-          setTimeout(() => spark.remove(), 780);
-          if (window.goatcounter && typeof window.goatcounter.count === "function") {
-            window.goatcounter.count({ path: "event/like", title: "Post Like", event: true });
-          }
+        const spark = document.createElement("span");
+        spark.className = "like-spark";
+        spark.textContent = "+1";
+        btn.appendChild(spark);
+        setTimeout(() => spark.remove(), 780);
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({ path: "event/like", title: "Post Like", event: true });
         }
 
         if (isHttp) {
           try {
-            const serverCount = await fetchCounter(nextLiked ? "likes/up" : "likes/down");
-            count = Math.max(0, serverCount);
+            const serverCount = await fetchCounter("hit", "likes");
+            count = Math.max(count, serverCount);
             try { localStorage.setItem(LOCAL_COUNT_KEY, String(count)); } catch (_) {}
             renderLike();
           } catch (_) {}
