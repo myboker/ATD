@@ -2,13 +2,11 @@
 
 # Active Taskless Distillation (ATD)
 
-<a href="https://arxiv.org/abs/2609.29233"><img src="assets/badges/arxiv.svg" alt="arXiv"></a> <a href="https://huggingface.co/papers/2609.29233"><img src="assets/badges/hf.svg" alt="Hugging Face #1 Paper of the Day"></a> <a href="#recompute-the-released-result-on-cpu"><img src="assets/badges/quickstart.svg" alt="Quick Start"></a> <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: MIT"></a> <a href="https://myboker.github.io/ATD/"><img src="assets/badges/blog.svg" alt="Blog: Language Models Never Forget"></a>
+<a href="https://arxiv.org/abs/2609.29233"><img src="assets/badges/arxiv.svg" alt="arXiv"></a> <a href="https://huggingface.co/papers/2609.29233"><img src="assets/badges/hf.svg" alt="Hugging Face #1 Paper of the Day"></a> <a href="#recompute-the-released-result-on-cpu"><img src="assets/badges/quickstart.svg" alt="Quick Start"></a> <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: MIT"></a>
 
 </div>
 
 Code for the main experiment of *Post-Training Leaves Behavioral Shadows on Unrelated Decisions*.
-
-> **Companion Research Blog:** Read [**Language Models Never Forget**](https://myboker.github.io/ATD/) for a follow-up deep dive into why ATD's behavioral shadows work by reminding rather than teaching, reviving forgotten facts and restoring general skills across open-source models from 7B to 70B.
 
 <p align="center">
   <img src="assets/overview.png" width="95%" alt="Overview of Active Taskless Distillation">
