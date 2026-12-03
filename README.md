@@ -8,7 +8,7 @@
 
 Code for the main experiment of *Post-Training Leaves Behavioral Shadows on Unrelated Decisions*.
 
-> **Companion Research Blog:** Read [**Language Models Never Forget**](https://myboker.github.io/ATD/) for a follow-up deep dive into why ATD's behavioral shadows work by reminding rather than teaching, reviving forgotten facts and restoring general skills across open-source models from 7B to 70B.
+> Read our new blog post [**Language Models Never Forget**](https://myboker.github.io/ATD/) to check out our latest findings!
 
 <p align="center">
   <img src="assets/overview.png" width="95%" alt="Overview of Active Taskless Distillation">
