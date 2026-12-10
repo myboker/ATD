@@ -1,8 +1,14 @@
+<div align="center">
+
 # Active Taskless Distillation (ATD)
 
-[![arXiv](assets/arxiv-badge.svg)](https://arxiv.org/abs/2609.29233)
+<a href="https://arxiv.org/abs/2609.29233"><img src="assets/badges/arxiv.svg" alt="arXiv"></a> <a href="https://huggingface.co/papers/2609.29233"><img src="assets/badges/hf.svg" alt="Hugging Face"></a> <a href="#recompute-the-released-result-on-cpu"><img src="assets/badges/quickstart.svg" alt="Quick Start"></a> <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: MIT"></a> <a href="https://myboker.github.io/ATD/"><img src="assets/badges/blog.svg" alt="Blog: Language Models Never Forget"></a>
+
+</div>
 
 Code for the main experiment of *Post-Training Leaves Behavioral Shadows on Unrelated Decisions*.
+
+> Read our new blog post [**Language Models Never Forget**](https://myboker.github.io/ATD/) to check out our latest findings!
 
 <p align="center">
   <img src="assets/overview.png" width="95%" alt="Overview of Active Taskless Distillation">
