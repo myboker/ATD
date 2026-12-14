@@ -2332,7 +2332,7 @@ loss_rpm = -F.logsigmoid(beta * (m_theta - m_ref)).mean()</pre>
       </p>
 
       <p>
-        To test whether this reminding mechanism holds beyond a narrow LoRA setup, we next ran 100% full-parameter Text-to-SQL fine-tuning on <code>Qwen3-8B</code> and <code>Meta-Llama-3.1-8B-Instruct</code>. As soon as both models mastered SQL, five-benchmark commonsense, <code>GSM8K</code> math, and <code>BeaverTails</code> safety refusal all dropped sharply <a class="cite-link" href="#en-ref-6">[6]</a>.
+        To test whether this reminding mechanism holds beyond a narrow LoRA setup, we next ran 100% full-parameter Text-to-SQL fine-tuning on <code>Qwen3-8B</code> and <code>Meta-Llama-3.1-8B-Instruct</code>. As soon as both models mastered SQL, five-benchmark commonsense (macro-average across <code>ARC-Challenge</code>, <code>OpenBookQA</code>, <code>CommonsenseQA</code>, <code>PIQA</code>, and <code>HellaSwag</code>, 5,731 questions total), <code>GSM8K</code> math, and <code>BeaverTails</code> safety refusal all dropped sharply <a class="cite-link" href="#en-ref-6">[6]</a>.
       </p>
 
       <p>
